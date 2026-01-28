@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>遊戲加載中...</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { margin: 0; background: #000; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+    </style>
+</head>
+<body>
+    <div>遊戲啟動中...</div>
+
+    <script>
+        // 【設定區】
+        const gameUrl = "https://your-game-website.com"; // 這裡換成你的遊戲網址
+
+        window.onload = function() {
+            // 自動登入邏輯：如果之前有存過 Token 或帳號
+            const savedLogin = localStorage.getItem('game_auth'); 
+            
+            if (savedLogin) {
+                // 如果有登入資訊，帶著參數跳轉 (視遊戲 API 而定)
+                window.location.href = gameUrl + "?login_token=" + savedLogin;
+            } else {
+                // 第一次進入，直接進入遊戲網頁
+                window.location.href = gameUrl;
+            }
+        };
+    </script>
+</body>
+</html>
